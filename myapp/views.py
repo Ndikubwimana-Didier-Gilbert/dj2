@@ -15,8 +15,6 @@ def user_list(request):
     return render(request, "myapp/user_list.html", {"users": users})
 
 
-# One-to-One: User <-> Profile
-
 def profile_create(request, user_id):
     user = get_object_or_404(User, pk=user_id)
     if hasattr(user, "profile"): # one user, one profile only
@@ -62,8 +60,6 @@ def profile_delete(request, pk):
     context = {"profile": profile}
     return render(request, "myapp/profile_delete.html", context)
 
-
-# One-to-Many: User -> Posts
 
 def post_list(request):
     # select_related("author") loads each post's author
@@ -122,8 +118,6 @@ def post_delete(request, pk):
     context = {"post": post}
     return render(request, "myapp/post_delete.html", context)
 
-
-# Many-to-Many: Post <-> Tag
 
 def tag_list(request):
     tags = Tag.objects.all()
